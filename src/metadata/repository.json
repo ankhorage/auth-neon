@@ -19,7 +19,6 @@
     "Application authors configuring Neon Auth through published Ankhorage adapter APIs.",
     "Trusted server hosts verifying Neon Auth sessions."
   ],
-  "entrypoints": ["Import the adapter and verifier from the package root."],
   "architecture": {
     "role": "Provider adapter package for Neon Auth.",
     "invariants": [
