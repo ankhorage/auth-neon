@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage Neon Auth Adapter",
+  "summary": "Provides Neon Auth session verification and client authentication through the Ankhorage auth port.",
+  "purpose": "Allow generated applications and trusted hosts to use Neon Auth without coupling the generic auth runtime to Neon provider APIs.",
+  "domain": "authentication",
+  "responsibilities": [
+    "Create Neon Auth client adapters for supported sign-in, sign-out, and session operations.",
+    "Verify Neon Auth access tokens against the configured issuer and audience.",
+    "Map provider outcomes into the published Ankhorage auth contracts."
+  ],
+  "boundaries": [
+    "Does not provision Neon projects, branches, users, or authentication environments.",
+    "Does not grant application authorization or own generated application composition.",
+    "Does not expose server credentials to browser clients."
+  ],
+  "audience": [
+    "Application authors configuring Neon Auth through published Ankhorage adapter APIs.",
+    "Trusted server hosts verifying Neon Auth sessions."
+  ],
+  "architecture": {
+    "role": "Provider adapter package for Neon Auth.",
+    "invariants": [
+      "Verified identities are returned only after issuer, audience and signature validation.",
+      "Privileged credentials remain outside browser-facing adapter configuration."
+    ]
+  },
+  "constraints": {
+    "limitations": [
+      "Neon Auth environment configuration is supplied by the consuming application or trusted host."
+    ]
+  }
+}
