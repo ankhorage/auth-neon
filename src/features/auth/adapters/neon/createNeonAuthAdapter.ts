@@ -9,6 +9,7 @@ import type {
 } from '@ankhorage/contracts/auth';
 import { createAuthClient } from '@neon/neon-js/auth';
 import { BetterAuthVanillaAdapter } from '@neon/neon-js/auth/vanilla/adapters';
+import { decodeJwt, decodeProtectedHeader } from 'jose';
 
 import type { NeonAuthClient, NeonAuthConfig } from '../../../../types/neonAuth.js';
 
@@ -35,7 +36,7 @@ function createNeonClient(authUrl: string): NeonAuthClient {
   });
 }
 
-/*** Authenticate one email/password identity and normalize Neon’s verified session response. */
+/*** Authenticate one email/password identity and return the signed-JWT session Neon issues after it. */
 async function signIn(
   client: NeonAuthClient,
   input: SignInInput,
@@ -48,12 +49,17 @@ async function signIn(
   )
     return invalidCredentials();
   try {
-    return normalizeSessionResult(
+    const response = asRecord(
       await client.signIn.email({
         email: input.identifier.value,
         password: input.password,
       }),
     );
+    // Better Auth's sign-in body carries only the opaque session token; the signed JWT is minted by
+    // the follow-up session read, so the sign-in body is never returned as an access token.
+    if (response === undefined || response.error != null || asRecord(response.data) === undefined)
+      return providerFailure();
+    return normalizeSessionResult(await client.getSession());
   } catch {
     return providerFailure();
   }
@@ -69,7 +75,7 @@ async function signOut(client: NeonAuthClient): Promise<AuthResult> {
   }
 }
 
-/*** Read Neon’s current session, including its short-lived bearer token, when one exists. */
+/*** Read Neon’s current session, including its signed JWT bearer credential, when one exists. */
 async function getSession(client: NeonAuthClient): Promise<AuthResult<AuthSession | null>> {
   try {
     return normalizeOptionalSessionResult(await client.getSession());
@@ -86,19 +92,25 @@ function normalizeSessionResult(value: unknown): AuthResult<AuthSession> {
 
 /*** Normalize a session lookup where Neon reports no authenticated user as a successful null result. */
 function normalizeOptionalSessionResult(value: unknown): AuthResult<AuthSession | null> {
-  if (value === null || value === undefined || hasNullData(value)) return { ok: true, data: null };
-  return normalizeSessionResult(value);
+  if (value === null || value === undefined) return { ok: true, data: null };
+  const envelope = asRecord(value);
+  if (envelope?.error != null) return providerFailure();
+  return envelope?.data === null ? { ok: true, data: null } : normalizeSessionResult(value);
 }
 
-/*** Convert the documented Neon session and user fields into released Ankhorage contracts. */
+/*** Convert Better Auth’s `{ data: { session, user } }` session body into released Ankhorage contracts. */
 function normalizeSession(value: unknown): AuthSession | undefined {
-  const records = resolveSessionRecords(value);
-  if (records === undefined) return undefined;
-  const { session, user } = records;
-  const accessToken = readAccessToken(session);
-  const id = stringValue(user.id);
-  if (accessToken === undefined || id === undefined) return undefined;
-  const expiresAt = numberValue(session.expiresAt);
+  const envelope = asRecord(value);
+  if (envelope === undefined || envelope.error != null) return undefined;
+  const data = asRecord(envelope.data);
+  const user = asRecord(data?.user);
+  const id = stringValue(user?.id);
+  const accessToken = stringValue(asRecord(data?.session)?.token);
+  if (user === undefined || id === undefined || accessToken === undefined) return undefined;
+  // Neon replaces `session.token` with a signed JWT only when its `set-auth-jwt` header is present;
+  // otherwise the field still holds the opaque session token, which the server cannot verify.
+  const expiresAt = readSignedJwtExpiry(accessToken);
+  if (expiresAt === null) return undefined;
   return {
     accessToken,
     ...(expiresAt === undefined ? {} : { expiresAt }),
@@ -106,22 +118,14 @@ function normalizeSession(value: unknown): AuthSession | undefined {
   };
 }
 
-/*** Extract the nested session and user records documented by Neon’s Better Auth client. */
-function resolveSessionRecords(
-  value: unknown,
-):
-  | { readonly session: Record<string, unknown>; readonly user: Record<string, unknown> }
-  | undefined {
-  const envelope = asRecord(value);
-  const data = asRecord(envelope?.data) ?? envelope;
-  const session = asRecord(data?.session) ?? data;
-  const user = asRecord(data?.user) ?? asRecord(session?.user);
-  return session === undefined || user === undefined ? undefined : { session, user };
-}
-
-/*** Read the documented bearer-token field while accepting the provider’s JSON casing. */
-function readAccessToken(session: Record<string, unknown>): string | undefined {
-  return stringValue(session.token) ?? stringValue(session.access_token);
+/*** Return the JWT expiry in epoch seconds, `undefined` when it has none, or `null` for a non-EdDSA or opaque token. */
+function readSignedJwtExpiry(token: string): number | undefined | null {
+  try {
+    if (decodeProtectedHeader(token).alg !== 'EdDSA') return null;
+    return numberValue(decodeJwt(token).exp);
+  } catch {
+    return null;
+  }
 }
 
 /*** Retain only the portable user attributes returned by Neon’s authenticated session. */
@@ -197,12 +201,6 @@ function normalizeAuthUrl(value: string): string {
   if (url.protocol !== 'https:' && url.hostname !== 'localhost')
     throw new TypeError('Neon Auth URL must use HTTPS outside localhost.');
   return normalized;
-}
-
-/*** Detect the documented no-session response shape without treating malformed data as unauthenticated. */
-function hasNullData(value: unknown): boolean {
-  const record = asRecord(value);
-  return record?.data === null;
 }
 
 /*** Narrow untrusted provider response values into records. */
