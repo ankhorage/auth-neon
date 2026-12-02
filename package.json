@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/auth-neon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Neon Auth adapter implementing the provider-neutral Ankhorage auth port.",
   "homepage": "https://github.com/ankhorage/auth-neon#readme",
   "bugs": {

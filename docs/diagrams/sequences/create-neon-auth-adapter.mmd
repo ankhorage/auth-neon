@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_BetterAuthVanillaAdapter as BetterAuthVanillaAdapter
+  participant participant_createAuthClient as createAuthClient
+  participant participant_createNeonAuthAdapter as createNeonAuthAdapter
+  participant participant_createNeonClient as createNeonClient
+  participant participant_normalizeAuthUrl as normalizeAuthUrl
+  participant_createNeonAuthAdapter->>participant_createNeonClient: createNeonClient()
+  participant_createNeonClient->>participant_createAuthClient: createAuthClient()
+  participant_createAuthClient-->>participant_createNeonClient: return
+  participant_createNeonClient->>participant_BetterAuthVanillaAdapter: BetterAuthVanillaAdapter()
+  participant_BetterAuthVanillaAdapter-->>participant_createNeonClient: return
+  participant_createNeonClient-->>participant_createNeonAuthAdapter: return
+  participant_createNeonAuthAdapter->>participant_normalizeAuthUrl: normalizeAuthUrl()
+  participant_normalizeAuthUrl-->>participant_createNeonAuthAdapter: return

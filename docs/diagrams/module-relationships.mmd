@@ -1,0 +1,12 @@
+graph LR
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_test_ts["src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"]
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_ts["src/features/auth/adapters/neon/createNeonAuthAdapter.ts"]
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_test_ts["src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"]
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_ts["src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_types_neonAuth_ts["src/types/neonAuth.ts"]
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_test_ts --> module_src_features_auth_adapters_neon_createNeonAuthAdapter_ts
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_test_ts --> module_src_types_neonAuth_ts
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_ts --> module_src_types_neonAuth_ts
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_test_ts --> module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_ts
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_ts --> module_src_types_neonAuth_ts

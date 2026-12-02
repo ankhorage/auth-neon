@@ -1,0 +1,25 @@
+graph LR
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_test_ts["src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"]
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_ts["src/features/auth/adapters/neon/createNeonAuthAdapter.ts"]
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_test_ts["src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"]
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_ts["src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_types_neonAuth_ts["src/types/neonAuth.ts"]
+  export_createNeonAuthAdapter["createNeonAuthAdapter"]
+  module_src_features_auth_adapters_neon_createNeonAuthAdapter_ts --> export_createNeonAuthAdapter
+  export_createNeonAuthAdapter -.-> export_NeonAuthConfig
+  export_createNeonServerCallerAuthenticationPort["createNeonServerCallerAuthenticationPort"]
+  module_src_features_auth_adapters_neon_createNeonServerCallerAuthenticationPort_ts --> export_createNeonServerCallerAuthenticationPort
+  export_createNeonServerCallerAuthenticationPort -.-> export_NeonServerCallerAuthenticationConfig
+  export_NeonAuthClient["NeonAuthClient"]
+  module_src_types_neonAuth_ts --> export_NeonAuthClient
+  export_NeonAuthClientResult["NeonAuthClientResult"]
+  module_src_types_neonAuth_ts --> export_NeonAuthClientResult
+  export_NeonAuthConfig["NeonAuthConfig"]
+  module_src_types_neonAuth_ts --> export_NeonAuthConfig
+  export_NeonAuthConfig -.-> export_NeonAuthClient
+  export_NeonJwtVerifier["NeonJwtVerifier"]
+  module_src_types_neonAuth_ts --> export_NeonJwtVerifier
+  export_NeonServerCallerAuthenticationConfig["NeonServerCallerAuthenticationConfig"]
+  module_src_types_neonAuth_ts --> export_NeonServerCallerAuthenticationConfig
+  export_NeonServerCallerAuthenticationConfig -.-> export_NeonJwtVerifier

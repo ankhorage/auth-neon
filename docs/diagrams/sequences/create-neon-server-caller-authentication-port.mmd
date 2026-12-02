@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_createNeonJwtVerifier as createNeonJwtVerifier
+  participant participant_createNeonServerCallerAuthenticationPort as createNeonServerCallerAuthenticationPort
+  participant participant_createRemoteJWKSet as createRemoteJWKSet
+  participant participant_normalizeAuthUrl as normalizeAuthUrl
+  participant_createNeonServerCallerAuthenticationPort->>participant_createNeonJwtVerifier: createNeonJwtVerifier()
+  participant_createNeonJwtVerifier->>participant_normalizeAuthUrl: normalizeAuthUrl()
+  participant_normalizeAuthUrl-->>participant_createNeonJwtVerifier: return
+  participant_createNeonJwtVerifier->>participant_createRemoteJWKSet: createRemoteJWKSet()
+  participant_createRemoteJWKSet-->>participant_createNeonJwtVerifier: return
+  participant_createNeonJwtVerifier-->>participant_createNeonServerCallerAuthenticationPort: return

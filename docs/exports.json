@@ -1,0 +1,266 @@
+[
+  {
+    "name": "createNeonAuthAdapter",
+    "title": null,
+    "description": "Create the Neon Better Auth implementation of the provider-neutral authentication port.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonAuthConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(config: NeonAuthConfig) => AuthPort",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "NeonAuthConfig",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "AuthPort",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createNeonServerCallerAuthenticationPort",
+    "title": null,
+    "description": "Create a Worker-compatible verifier for bearer tokens genuinely issued by Neon Auth.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+    "sourceLocation": {
+      "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonServerCallerAuthenticationConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(config: NeonServerCallerAuthenticationConfig) => ServerCallerAuthenticationPort",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "NeonServerCallerAuthenticationConfig",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ServerCallerAuthenticationPort",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonAuthClient",
+    "title": null,
+    "description": "Describe the official Neon Auth client surface used by the portable adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neonAuth.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neonAuth.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "getSession",
+        "kind": "property",
+        "type": "() => Promise<unknown>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signIn",
+        "kind": "property",
+        "type": "{ readonly email: (input: { readonly email: string; readonly password: string; }) => Promise<unknown>; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signOut",
+        "kind": "property",
+        "type": "() => Promise<unknown>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonAuthClientResult",
+    "title": null,
+    "description": "Represent the normalized result returned by the optional server token-verification seam.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neonAuth.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neonAuth.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "claims",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | number | boolean | null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subject",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonAuthConfig",
+    "title": null,
+    "description": "Configure browser and React Native email/password authentication through Neon Auth.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neonAuth.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neonAuth.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonAuthClient"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "client",
+        "kind": "property",
+        "type": "NeonAuthClient | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonJwtVerifier",
+    "title": null,
+    "description": "Verify a Neon Auth JWT using the configured signature and claim policy.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/neonAuth.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neonAuth.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NeonServerCallerAuthenticationConfig",
+    "title": null,
+    "description": "Configure server-only verification for bearer tokens issued by Neon Auth.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/neonAuth.ts",
+    "sourceLocation": {
+      "filePath": "src/types/neonAuth.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NeonJwtVerifier"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "jwksUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "verifier",
+        "kind": "property",
+        "type": "NeonJwtVerifier | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  }
+]

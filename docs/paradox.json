@@ -1,0 +1,1228 @@
+{
+  "packageName": "Ankhorage Neon Auth Adapter",
+  "packageId": "@ankhorage/auth-neon",
+  "description": "Provides Neon Auth session verification and client authentication through the Ankhorage auth port.",
+  "purpose": "Allow generated applications and trusted hosts to use Neon Auth without coupling the generic auth runtime to Neon provider APIs.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/auth-neon",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "src/types/neonAuth.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/neonAuth.ts"
+      ],
+      "exports": [
+        "createNeonAuthAdapter"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/neonAuth.ts"
+      ],
+      "exports": [
+        "createNeonServerCallerAuthenticationPort"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createNeonAuthAdapter",
+        "createNeonServerCallerAuthenticationPort",
+        "NeonAuthClient",
+        "NeonAuthClientResult",
+        "NeonAuthConfig",
+        "NeonJwtVerifier",
+        "NeonServerCallerAuthenticationConfig"
+      ]
+    },
+    {
+      "path": "src/types/neonAuth.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "NeonAuthClient",
+        "NeonAuthClientResult",
+        "NeonAuthConfig",
+        "NeonJwtVerifier",
+        "NeonServerCallerAuthenticationConfig"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createNeonAuthAdapter",
+      "title": null,
+      "description": "Create the Neon Better Auth implementation of the provider-neutral authentication port.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAuthConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: NeonAuthConfig) => AuthPort",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "NeonAuthConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "AuthPort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createNeonServerCallerAuthenticationPort",
+      "title": null,
+      "description": "Create a Worker-compatible verifier for bearer tokens genuinely issued by Neon Auth.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonServerCallerAuthenticationConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: NeonServerCallerAuthenticationConfig) => ServerCallerAuthenticationPort",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "NeonServerCallerAuthenticationConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ServerCallerAuthenticationPort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NeonAuthClient",
+      "title": null,
+      "description": "Describe the official Neon Auth client surface used by the portable adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/neonAuth.ts",
+      "sourceLocation": {
+        "filePath": "src/types/neonAuth.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getSession",
+          "kind": "property",
+          "type": "() => Promise<unknown>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signIn",
+          "kind": "property",
+          "type": "{ readonly email: (input: { readonly email: string; readonly password: string; }) => Promise<unknown>; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signOut",
+          "kind": "property",
+          "type": "() => Promise<unknown>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NeonAuthClientResult",
+      "title": null,
+      "description": "Represent the normalized result returned by the optional server token-verification seam.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/neonAuth.ts",
+      "sourceLocation": {
+        "filePath": "src/types/neonAuth.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "claims",
+          "kind": "property",
+          "type": "Readonly<Record<string, string | number | boolean | null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subject",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NeonAuthConfig",
+      "title": null,
+      "description": "Configure browser and React Native email/password authentication through Neon Auth.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/neonAuth.ts",
+      "sourceLocation": {
+        "filePath": "src/types/neonAuth.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonAuthClient"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "client",
+          "kind": "property",
+          "type": "NeonAuthClient | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NeonJwtVerifier",
+      "title": null,
+      "description": "Verify a Neon Auth JWT using the configured signature and claim policy.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/neonAuth.ts",
+      "sourceLocation": {
+        "filePath": "src/types/neonAuth.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NeonServerCallerAuthenticationConfig",
+      "title": null,
+      "description": "Configure server-only verification for bearer tokens issued by Neon Auth.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/neonAuth.ts",
+      "sourceLocation": {
+        "filePath": "src/types/neonAuth.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NeonJwtVerifier"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "jwksUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "verifier",
+          "kind": "property",
+          "type": "NeonJwtVerifier | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "signInBody",
+      "description": "Better Auth’s documented `signIn.email` body: an opaque session token and no session object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "sessionBody",
+      "description": "Better Auth’s `getSession` body after Neon’s hook replaced `session.token` with the `set-auth-jwt` value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "createClient",
+      "description": "Create a deterministic official-client boundary without reaching Neon during unit tests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNeonAuthAdapter",
+      "description": "Create the Neon Better Auth implementation of the provider-neutral authentication port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNeonClient",
+      "description": "Create Neon’s official browser-compatible Better Auth client with cookie credentials included.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "signIn",
+      "description": "Authenticate one email/password identity and return the signed-JWT session Neon issues after it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "signOut",
+      "description": "End the active Neon session without exposing provider diagnostics to callers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "getSession",
+      "description": "Read Neon’s current session, including its signed JWT bearer credential, when one exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeSessionResult",
+      "description": "Normalize Neon’s Better Auth response without exposing provider response objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeOptionalSessionResult",
+      "description": "Normalize a session lookup where Neon reports no authenticated user as a successful null result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeSession",
+      "description": "Convert Better Auth’s `{ data: { session, user } }` session body into released Ankhorage contracts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSignedJwtExpiry",
+      "description": "Return the JWT expiry in epoch seconds, `undefined` when it has none, or `null` for a non-EdDSA or opaque token.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeUser",
+      "description": "Retain only the portable user attributes returned by Neon’s authenticated session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupported",
+      "description": "Return an explicit unsupported outcome for AuthPort capabilities Neon composition did not select.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupportedOAuthStart",
+      "description": "Return an explicit OAuth-start error when OAuth is outside this adapter’s declared capability set.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 153,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupportedOAuthCompletion",
+      "description": "Return an explicit OAuth-completion error because this adapter creates no OAuth attempts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidCredentials",
+      "description": "Return a credential error without revealing the submitted identifier or password.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 181,
+        "column": 1
+      }
+    },
+    {
+      "name": "providerFailure",
+      "description": "Map provider and network failures into one stable error that contains no provider diagnostic data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 189,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeAuthUrl",
+      "description": "Normalize and validate an Auth URL before it is passed to the official Neon SDK.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "asRecord",
+      "description": "Narrow untrusted provider response values into records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "stringValue",
+      "description": "Read one non-empty string provider field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 214,
+        "column": 1
+      }
+    },
+    {
+      "name": "numberValue",
+      "description": "Read one finite numeric provider field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "stubJwks",
+      "description": "Publish one Ed25519 public key through the stubbed Neon JWKS endpoint and return the signing key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "signToken",
+      "description": "Sign a Neon-shaped session JWT with overridable registered claims.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNeonServerCallerAuthenticationPort",
+      "description": "Create a Worker-compatible verifier for bearer tokens genuinely issued by Neon Auth.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "authenticateCaller",
+      "description": "Verify an opaque bearer credential and expose only a normalized provider-verified caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNeonJwtVerifier",
+      "description": "Build Neon’s documented EdDSA JWKS verifier with fixed issuer and audience constraints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "portableClaims",
+      "description": "Retain only serializable primitive claims after signature and registered-claim validation succeeds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExpiredCredential",
+      "description": "Classify standard JWT expiry failures without returning their credential or provider diagnostic text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeAuthUrl",
+      "description": "Normalize the server-only Neon Auth URL before deriving its trusted origin and JWKS endpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "line": 80,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createNeonAuthAdapter",
+      "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+      "symbolName": "createNeonAuthAdapter",
+      "description": "Create the Neon Better Auth implementation of the provider-neutral authentication port.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createNeonServerCallerAuthenticationPort",
+      "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+      "symbolName": "createNeonServerCallerAuthenticationPort",
+      "description": "Create a Worker-compatible verifier for bearer tokens genuinely issued by Neon Auth.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/neonAuth.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toPath": "src/types/neonAuth.ts",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toPath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts",
+        "toPath": "src/types/neonAuth.ts",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toPath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "toPath": "src/types/neonAuth.ts",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "beforeAll",
+        "callExpression": "beforeAll",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "generateKeyPair",
+        "callExpression": "generateKeyPair",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "email",
+        "toSymbol": "signInBody",
+        "callExpression": "signInBody",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "getSession",
+        "toSymbol": "sessionBody",
+        "callExpression": "sessionBody",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "createNeonAuthAdapter",
+        "callExpression": "createNeonAuthAdapter",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "createClient",
+        "callExpression": "createClient",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts",
+        "toSymbol": "sessionBody",
+        "callExpression": "sessionBody",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createNeonAuthAdapter",
+        "toSymbol": "createNeonClient",
+        "callExpression": "createNeonClient",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonAuthAdapter",
+        "toSymbol": "normalizeAuthUrl",
+        "callExpression": "normalizeAuthUrl",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "signIn",
+        "callExpression": "signIn",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signUp",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signOut",
+        "toSymbol": "signOut",
+        "callExpression": "signOut",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "getSession",
+        "toSymbol": "getSession",
+        "callExpression": "getSession",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "refreshSession",
+        "toSymbol": "getSession",
+        "callExpression": "getSession",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "requestPasswordReset",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "verifyOtp",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "startAuthorization",
+        "toSymbol": "unsupportedOAuthStart",
+        "callExpression": "unsupportedOAuthStart",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "completeAuthorization",
+        "toSymbol": "unsupportedOAuthCompletion",
+        "callExpression": "unsupportedOAuthCompletion",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonClient",
+        "toSymbol": "createAuthClient",
+        "callExpression": "createAuthClient",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonClient",
+        "toSymbol": "BetterAuthVanillaAdapter",
+        "callExpression": "BetterAuthVanillaAdapter",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "invalidCredentials",
+        "callExpression": "invalidCredentials",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "email",
+        "callExpression": "client.signIn.email",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "normalizeSessionResult",
+        "callExpression": "normalizeSessionResult",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signIn",
+        "toSymbol": "getSession",
+        "callExpression": "client.getSession",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signOut",
+        "toSymbol": "signOut",
+        "callExpression": "client.signOut",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "signOut",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "getSession",
+        "toSymbol": "normalizeOptionalSessionResult",
+        "callExpression": "normalizeOptionalSessionResult",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "getSession",
+        "toSymbol": "getSession",
+        "callExpression": "client.getSession",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "getSession",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSessionResult",
+        "toSymbol": "normalizeSession",
+        "callExpression": "normalizeSession",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSessionResult",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeOptionalSessionResult",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeOptionalSessionResult",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeOptionalSessionResult",
+        "toSymbol": "normalizeSessionResult",
+        "callExpression": "normalizeSessionResult",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSession",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSession",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSession",
+        "toSymbol": "readSignedJwtExpiry",
+        "callExpression": "readSignedJwtExpiry",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeSession",
+        "toSymbol": "normalizeUser",
+        "callExpression": "normalizeUser",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "readSignedJwtExpiry",
+        "toSymbol": "decodeProtectedHeader",
+        "callExpression": "decodeProtectedHeader",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "readSignedJwtExpiry",
+        "toSymbol": "numberValue",
+        "callExpression": "numberValue",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "readSignedJwtExpiry",
+        "toSymbol": "decodeJwt",
+        "callExpression": "decodeJwt",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeUser",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "createNeonServerCallerAuthenticationPort",
+        "callExpression": "createNeonServerCallerAuthenticationPort",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "stubJwks",
+        "toSymbol": "generateKeyPair",
+        "callExpression": "generateKeyPair",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "stubJwks",
+        "toSymbol": "exportJWK",
+        "callExpression": "exportJWK",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "stubJwks",
+        "callExpression": "stubJwks",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "signToken",
+        "callExpression": "signToken",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts",
+        "toSymbol": "generateKeyPair",
+        "callExpression": "generateKeyPair",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.test.ts"
+      },
+      {
+        "fromSymbol": "createNeonServerCallerAuthenticationPort",
+        "toSymbol": "createNeonJwtVerifier",
+        "callExpression": "createNeonJwtVerifier",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "authenticateCaller",
+        "toSymbol": "authenticateCaller",
+        "callExpression": "authenticateCaller",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "authenticateCaller",
+        "toSymbol": "verifier",
+        "callExpression": "verifier",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "authenticateCaller",
+        "toSymbol": "isExpiredCredential",
+        "callExpression": "isExpiredCredential",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "createNeonJwtVerifier",
+        "toSymbol": "normalizeAuthUrl",
+        "callExpression": "normalizeAuthUrl",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "createNeonJwtVerifier",
+        "toSymbol": "createRemoteJWKSet",
+        "callExpression": "createRemoteJWKSet",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "toSymbol": "jwtVerify",
+        "callExpression": "jwtVerify",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts",
+        "toSymbol": "portableClaims",
+        "callExpression": "portableClaims",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createNeonAuthAdapter",
+        "toType": "AuthPort",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonAuthAdapter",
+        "toType": "NeonAuthConfig",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonServerCallerAuthenticationPort",
+        "toType": "NeonServerCallerAuthenticationConfig",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "createNeonServerCallerAuthenticationPort",
+        "toType": "ServerCallerAuthenticationPort",
+        "sourcePath": "src/features/auth/adapters/neon/createNeonServerCallerAuthenticationPort.ts"
+      },
+      {
+        "fromSymbol": "NeonAuthClientResult",
+        "toType": "Readonly",
+        "sourcePath": "src/types/neonAuth.ts"
+      },
+      {
+        "fromSymbol": "NeonAuthConfig",
+        "toType": "NeonAuthClient",
+        "sourcePath": "src/types/neonAuth.ts"
+      },
+      {
+        "fromSymbol": "NeonServerCallerAuthenticationConfig",
+        "toType": "NeonJwtVerifier",
+        "sourcePath": "src/types/neonAuth.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}
