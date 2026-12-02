@@ -59,16 +59,24 @@ async function stubJwks() {
 /*** Sign a Neon-shaped session JWT with overridable registered claims. */
 function signToken(
   key: Parameters<SignJWT['sign']>[0],
-  overrides: { audience?: string; issuer?: string; expiresAt?: number | string } = {},
+  overrides: {
+    audience?: string;
+    issuer?: string;
+    expiresAt?: number | string;
+    omitExpiration?: boolean;
+  } = {},
 ) {
-  return new SignJWT({ email: 'user@example.test', name: 'User' })
+  const token = new SignJWT({ email: 'user@example.test', name: 'User' })
     .setProtectedHeader({ alg: 'EdDSA', kid: 'key-1' })
     .setSubject('subject-1')
     .setIssuer(overrides.issuer ?? authUrl)
     .setAudience(overrides.audience ?? authUrl)
-    .setIssuedAt()
-    .setExpirationTime(overrides.expiresAt ?? '15m')
-    .sign(key);
+    .setIssuedAt();
+  return (
+    overrides.omitExpiration === true
+      ? token
+      : token.setExpirationTime(overrides.expiresAt ?? '15m')
+  ).sign(key);
 }
 
 test('authenticates a genuine EdDSA JWT from the Neon JWKS and exposes only primitive claims', async () => {
@@ -117,4 +125,12 @@ test('keeps issuer, audience, algorithm, signature and expiry validation strict'
   ]) {
     expect(await port.authenticateCaller({ credential })).toEqual({ status: 'invalid_credential' });
   }
+});
+
+test('rejects a correctly signed token that carries no expiration', async () => {
+  const key = await stubJwks();
+  const port = createNeonServerCallerAuthenticationPort({ authUrl });
+  expect(
+    await port.authenticateCaller({ credential: await signToken(key, { omitExpiration: true }) }),
+  ).toEqual({ status: 'invalid_credential' });
 });

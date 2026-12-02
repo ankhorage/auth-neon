@@ -47,6 +47,8 @@ function createNeonJwtVerifier(config: NeonServerCallerAuthenticationConfig): Ne
       algorithms: ['EdDSA'],
       issuer: origin,
       audience: origin,
+      // jose only checks `exp` when present; a token must always expire.
+      requiredClaims: ['exp', 'iss', 'aud', 'sub'],
     });
     if (typeof payload.sub !== 'string' || payload.sub.length === 0)
       throw new TypeError('Neon Auth token subject is missing.');
